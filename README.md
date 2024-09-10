@@ -2,7 +2,7 @@
 This model is based on the V-net fully-convolutional architecture (Milletari et al., 2016), and it is meant to segment progenitors of dark-matter halos from N-body initial conditions, then further classify them into a number of mass bins.
 
 ## Model 2 - VIPR: VIsion transformers for PRotohalo identification
-This model is based on the UNETR architecture (Hatamizadeh et al., 2021), and it performs the same task as CPRI, with higher accuracy but a requirement for more training data and computational power.
+This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which has a Transformer encoder and a convolutional decoder, and it performs the same task as CPRI, with higher accuracy but a requirement for more training data and computational power.
 
 ## Requirements:
 [pynbody](https://github.com/pynbody/pynbody) (For reading simulation snapshots)
