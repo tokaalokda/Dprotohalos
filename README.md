@@ -1,0 +1,24 @@
+## Model 1 - CPRI: Convolutional neural network for PRotohalo Identification
+This model is based on the V-net fully-convolutional architecture (Milletari et al., 2016), and it is meant to segment progenitors of dark-matter halos from N-body initial conditions, then further classify them into a number of mass bins.
+
+## Model 2 - VIPR: VIsion transformers for PRotohalo Identification
+This model is based on the UNETR architecture (Hatamizadeh et al., 2021), and it performs the same task as CPRI, with higher accuracy but a requirement for more training data and computational power.
+
+## Requirements:
+[pynbody](https://github.com/pynbody/pynbody) (For reading simulation snapshots)
+
+[pylians](https://github.com/franciscovillaescusa/Pylians) (Optional, for density field computation).
+
+[numpy](https://github.com/numpy/numpy)
+
+[matplotlib](https://github.com/matplotlib/matplotlib)
+
+### Only for PROVIT:
+[self-attention-cv](https://github.com/The-AI-Summer/self-attention-cv)
+
+[pytorch](https://github.com/pytorch/pytorch)
+
+[MONAI](https://github.com/Project-MONAI/MONAI) (for the DICE loss function)
+
+### Only for CPRI:
+[Tensorflow](https://github.com/tensorflow/tensorflow) (with keras API).
