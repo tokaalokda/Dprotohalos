@@ -5,6 +5,9 @@ This model is based on the V-net fully-convolutional architecture (Milletari et 
 This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which has a Transformer encoder and a convolutional decoder, and it performs the same task as CPRI, with higher accuracy but a requirement for more training data and computational power.
 
 ## Requirements:
+
+### For data preparation and handling:
+
 [pynbody](https://github.com/pynbody/pynbody) (For reading simulation snapshots)
 
 [pylians](https://github.com/franciscovillaescusa/Pylians) (Optional, for density field computation).
@@ -13,12 +16,14 @@ This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which 
 
 [matplotlib](https://github.com/matplotlib/matplotlib)
 
-### Only for PROVIT:
+### Only for CPRI:
+[Tensorflow](https://github.com/tensorflow/tensorflow) (with keras API).
+
+### Only for VIPR:
 [self-attention-cv](https://github.com/The-AI-Summer/self-attention-cv)
 
 [pytorch](https://github.com/pytorch/pytorch)
 
 [MONAI](https://github.com/Project-MONAI/MONAI) (for the DICE loss function)
 
-### Only for CPRI:
-[Tensorflow](https://github.com/tensorflow/tensorflow) (with keras API).
+
