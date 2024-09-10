@@ -19,7 +19,7 @@ This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which 
 ### Only for CPRI:
 [Tensorflow](https://github.com/tensorflow/tensorflow) (with keras API).
 
-### Only for VIPR:
+### Only for VIPRS:
 [self-attention-cv](https://github.com/The-AI-Summer/self-attention-cv)
 
 [pytorch](https://github.com/pytorch/pytorch)
