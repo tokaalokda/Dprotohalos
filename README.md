@@ -16,7 +16,7 @@ This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which 
 
 [matplotlib](https://github.com/matplotlib/matplotlib)
 
-### Only for CPRI:
+### Only for COPRA:
 [Tensorflow](https://github.com/tensorflow/tensorflow) (with keras API).
 
 ### Only for VIPR:
