@@ -1,4 +1,4 @@
-## Model 1 - CPRI: Convolutional neural network for PRotohalo Identification
+## Model 1 - COPRA: COnvolutions for PRotohAlo identification
 This model is based on the V-net fully-convolutional architecture (Milletari et al., 2016), and it is meant to segment progenitors of dark-matter halos from N-body initial conditions, then further classify them into a number of mass bins.
 
 ## Model 2 - VIPR: VIsion transformers for PRotohalo identification.
