@@ -10,7 +10,7 @@ This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which 
 
 [pynbody](https://github.com/pynbody/pynbody) (For reading simulation snapshots)
 
-[pylians](https://github.com/franciscovillaescusa/Pylians) (Optional, for density field computation).
+[pylians](https://github.com/franciscovillaescusa/Pylians) (Optional, for density field computation with methods other than CIC).
 
 [numpy](https://github.com/numpy/numpy)
 
