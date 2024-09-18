@@ -24,6 +24,6 @@ This model is based on the UNETR architecture (Hatamizadeh et al., 2021), which 
 
 [pytorch](https://github.com/pytorch/pytorch)
 
-[MONAI](https://github.com/Project-MONAI/MONAI) (for the DICE loss function)
+[MONAI](https://github.com/Project-MONAI/MONAI) (Optional, for importing the DICE loss function)
 
 
