@@ -1,47 +1,45 @@
-#!/usr/bin/env python
+#!/usr/bin/env python 
 # coding: utf-8
 
 import numpy as np
 from tqdm import tqdm
-#-----------------------------
-#function that reconstructs the output into its original simulation box size
 
-def reconstruct(prediction_path,ids_path,classes):
-    lst=[] #Placeholder for list of output channels (one or many "big_cube"s)
+def reconstruct(prediction_path, ids_path, classes):
+    # Load data
+    ids = np.load(ids_path, mmap_mode="r")                  # shape: (N_cubes, 64, 64, 64)
+    preds = np.load(prediction_path, mmap_mode="r")         # shape: (N_cubes, C, 64, 64, 64)
     
-    #loading ids and predictions
-    ids=np.load(ids_path,mmap_mode="r")
-    preds=np.load(prediction_path,mmap_mode="r")
+    # Flatten cube dimensions
+    n_voxels = 512 ** 3
+    num_cubes = preds.shape[0]
     
-    #Looping over the output classes, to re-construct a channel
-    #of the big cube for each.
-    for n in range(classes):
-        big_cube=np.zeros(134217728)
-        chan_preds=preds[:,n,:,:,:] #predictions in the nth channel
-        
-        for i in tqdm(range(len(ids))):
-            k=ids[i].flatten() #Particle IDs per mini-cube
-            p=chan_preds[i].flatten() #Prediction probabilities per mini-cube
-        
-            for j in range(len(p)):
-                #keeping the maximum value of the particle's
-                #classified instances in several overlapping mini-cubes.
-                #The same can be done to obtain the mean value instead.
-                big_cube[int(k[j])]=max([big[int(k[j])],p[j]])
-                
-        big_cube=big_cube.reshape(512,512,512)
-        lst.append(big_cube) #in case the output is multi-channel
-        print(len(lst)) #To check if the channels are being appended correctly.
-        
-    return np.array(lst)
-#----------------------------------------------------------------------------
-#Example run
+    # Initialize arrays
+    confidence = np.full(n_voxels, -np.inf, dtype=np.float32)
+    softmax_output = np.zeros((classes, n_voxels), dtype=np.float32)
 
-#paths for NN prediction and list of particle ID cubes, also slashed into (64,64,64) with "slasher"
-predpath="/vol/aibn1078/data1/talokda/nov2023mdls/predictions_UNETR7_other.npy"
-idspath="/vol/calvin/data/talokda/new_simulations/id7100_64_512_4.npy"
-clss=7 #number of output classes
+    # Iterate over mini-cubes
+    for i in tqdm(range(num_cubes), desc="Aggregating mini-cube predictions"):
+        k = ids[i].flatten()                                  # (64^3,)
+        p = preds[i].reshape(classes, -1)                     # (C, 64^3)
+        max_conf = p.max(axis=0)                              # (64^3,)
 
-#Reconstructing and saving
-full_cube=reconstruct(predpath,idspath,clss)
-np.save("/vol/aibn1078/data1/talokda/unetrreconstructed7_2.npy",full_cube)
+        for j in range(len(k)):
+            idx = int(k[j])
+            if max_conf[j] > confidence[idx]:
+                confidence[idx] = max_conf[j]
+                softmax_output[:, idx] = p[:, j]              # assign full vector
+
+    # Reshape back to (C, 512, 512, 512)
+    output = softmax_output.reshape(classes, 512, 512, 512)
+    return output
+
+# ---------------------------------------------------------------------
+# Example usage
+
+predpath = "/vol/aibn1078/data1/talokda/nov2023mdls/predictions_UNETR7_other.npy"
+idspath = "/vol/calvin/data/talokda/new_simulations/id7100_64_512_4.npy"
+clss = 7
+
+# Reconstructing and saving
+full_cube = reconstruct(predpath, idspath, clss)
+np.save("/vol/aibn1078/data1/talokda/unetrreconstructed7_2.npy", full_cube)
